@@ -10,9 +10,11 @@ O **Alugar** é um sistema de aluguel de quadras esportivas, voltado inicialment
 - Cadastro de quadras e horários.
 - Consulta de disponibilidade.
 - Criação e cancelamento de reservas.
+- Autorização de moradores pelo condomínio, bloqueio de quadras e regras de uso (proposta, a validar com síndicos e administradores).
 
 **Fora do escopo (por enquanto)**
-- Pagamentos online.
+- Pagamentos online (a tabela PAGAMENTO existe no modelo de dados apenas como evolução futura).
+- Notificações e participantes da reserva (tabelas NOTIFICACAO e PARTICIPANTE_RESERVA previstas no modelo como evolução futura).
 - Integração com sistemas externos de condomínios.
 - Uso em espaços esportivos públicos ou comerciais (possível evolução futura).
 
@@ -35,6 +37,22 @@ O **Alugar** é um sistema de aluguel de quadras esportivas, voltado inicialment
 | RF06 | O sistema deve impedir duas reservas para a mesma quadra e horário. | Alta | Planejada |
 | RF07 | O administrador deve visualizar todas as reservas. | Média | Planejada |
 | RF08 | O sistema deve autenticar usuários (login). | Média | Planejada |
+| RF09 | O administrador deve autorizar e revogar o acesso de moradores para reservar. | Média | Proposta |
+| RF10 | O administrador deve bloquear uma quadra por período (manutenção, evento ou limpeza). | Média | Proposta |
+| RF11 | O administrador deve configurar regras de reserva (limite por semana, duração máxima, antecedência). | Baixa | Proposta |
+| RF12 | O sistema deve registrar quem cancelou cada reserva, quando e o motivo, e as ações do administrador. | Baixa | Proposta |
+
+### 3.1 Evoluções futuras (fora do escopo atual)
+
+| Código | Requisito | Situação |
+|---|---|---|
+| RF13 | O sistema deve enviar notificações de confirmação, cancelamento e lembrete. | Futura |
+| RF14 | O usuário deve pagar a reserva por PIX. | Futura |
+| RF15 | O usuário deve informar os participantes da reserva. | Futura |
+
+### 3.2 Relação com o modelo de dados
+
+Os requisitos acima são atendidos pelas tabelas descritas em [`arquitetura.md`](arquitetura.md), seção 2. A tabela de cobertura (seção 2.3) liga RF01 a RF08 às tabelas do núcleo da versão inicial; RF09 a RF12 usam AUTORIZACAO_USO, BLOQUEIO_QUADRA, REGRA_RESERVA, CANCELAMENTO e LOG_AUDITORIA; RF13 a RF15 usam NOTIFICACAO, PAGAMENTO e PARTICIPANTE_RESERVA.
 
 ## 4. Requisitos não funcionais
 
@@ -56,6 +74,7 @@ O **Alugar** é um sistema de aluguel de quadras esportivas, voltado inicialment
 
 - **RF06:** ao tentar reservar um horário já ocupado, o sistema recusa a reserva e informa que o horário não está disponível.
 - **RF05:** ao cancelar uma reserva, o horário volta a aparecer como livre.
+- **RF10:** ao bloquear uma quadra em um período, os horários desse período aparecem como indisponíveis e não aceitam novas reservas.
 
 ## 7. Evidências do problema
 
