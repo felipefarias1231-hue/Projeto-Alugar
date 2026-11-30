@@ -27,6 +27,7 @@ O **Alugar** propõe uma solução digital para organizar informações de quadr
 | Cadastro de quadras e horários | Planejada |
 | Consulta de disponibilidade | Planejada |
 | Criação e cancelamento de reservas | Planejada |
+| Autorização de moradores, bloqueio de quadras e regras de uso | Proposta |
 | Protótipo mobile das telas | Em desenvolvimento |
 
 ## Documentação
@@ -34,7 +35,7 @@ O **Alugar** propõe uma solução digital para organizar informações de quadr
 | Documento | Conteúdo |
 |---|---|
 | [Requisitos](docs/requisitos.md) | Escopo, requisitos funcionais e não funcionais, histórias de usuário |
-| [Arquitetura e dados](docs/arquitetura.md) | Arquitetura, modelo de dados e regras de negócio |
+| [Arquitetura e dados](docs/arquitetura.md) | Arquitetura, modelo de dados preliminar (20 tabelas) e regras de negócio |
 | [Protótipo mobile](docs/prototipo.md) | Acesso, fluxo e telas do protótipo |
 
 ## Tecnologias
@@ -46,7 +47,7 @@ O **Alugar** propõe uma solução digital para organizar informações de quadr
 | Git e GitHub | Versionamento do código |
 | GitHub Pages | Publicação da página do projeto |
 
-Back-end e banco de dados ainda serão definidos.
+Back-end e banco de dados ainda serão definidos. O modelo de dados preliminar (20 tabelas, das quais 9 formam o núcleo da versão inicial) já está descrito em [`docs/arquitetura.md`](docs/arquitetura.md).
 
 ## Estrutura do repositório
 
