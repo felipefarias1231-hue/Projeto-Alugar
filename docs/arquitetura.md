@@ -1,7 +1,5 @@
 # Arquitetura e modelo de dados — Alugar
 
-> Versão preliminar. A arquitetura final depende das tecnologias escolhidas.
-
 ## 1. Visão geral
 
 O sistema é dividido em três partes:
